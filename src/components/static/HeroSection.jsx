@@ -9,12 +9,12 @@ import { useNavigate } from 'react-router-dom'
 const GradientTextHeading = () => (
   <RevealAnimation delay={0.2} duration={0.8} className='w-full md:w-[80%]'>
     <h1 className='text-5xl md:text-[68px] font-bold leading-[60px] md:leading-[75px] text-center'>
-      <span className='bg-gradient-to-r from-gradientPrimary via-violet to-gradientPrimary bg-clip-text text-transparent'>
+      <span className='bg-gradient-to-r from-gradientPrimary via-violet to-gradientPrimary bg-clip-text text-transparent '>
         Try Agent
       </span>
       <span className='text-gray-900'> +  Prompt engineers on your codebase</span>
     </h1>
-  </RevealAnimation>
+</RevealAnimation>
 )
 
 const Description = () => (

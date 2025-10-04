@@ -7,6 +7,7 @@ import { useGlobalContext } from "../Context";
 import toast from "react-hot-toast";
 import authFetch from "../api";
 import Socials from "../components/Socials"
+import { countries } from "../data/countries"; // Import a list of countries
 
 const SignUp = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
@@ -21,7 +22,9 @@ const SignUp = () => {
     lastName: "",
     email: "",
     password: "",
+    country: "",
   });
+  const [isCountrySelected, setIsCountrySelected] = useState(false); // Track if the country is selected
 
   const navigate = useNavigate();
 
@@ -63,6 +66,14 @@ const SignUp = () => {
       ...formData,
       [e.target.name]: e.target.value,
     });
+  };
+
+  const handleCountryChange = (e) => {
+    setFormData({
+      ...formData,
+      country: e.target.value,
+    });
+    setIsCountrySelected(true); // Disable the field after selection
   };
 
   const handleFormSubmit = async (e) => {
@@ -227,6 +238,23 @@ const SignUp = () => {
               />
             </button> */}
           </div>
+
+          <label htmlFor="country">Country</label>
+          <select
+            id="country"
+            name="country"
+            value={formData.country}
+            onChange={handleCountryChange}
+            disabled={isCountrySelected} // Disable after selection
+            className="w-full p-2 border rounded"
+          >
+            <option value="">Select your country</option>
+            {countries.map((country) => (
+              <option key={country.code} value={country.name}>
+                {country.name}
+              </option>
+            ))}
+          </select>
 
           <button
             type="submit"

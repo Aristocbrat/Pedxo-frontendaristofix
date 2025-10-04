@@ -95,8 +95,9 @@ const ContractForm = ({ subHead, endDate }) => {
     initialValues,
     enableReinitialize: true,
     validationSchema,
-    onSubmit: (values, { setSubmitting, resetForm }) => {
-      toast.success('Application sent Successfully')
+    onSubmit: (values, { setSubmitting }) => {
+  toast.success('Application sent Successfully')
+  sessionStorage.setItem('job-details', JSON.stringify(values))
     },
   })
 
@@ -115,6 +116,7 @@ const ContractForm = ({ subHead, endDate }) => {
       case 1:
         return (
           <FormOne
+            formik={formik}
             nextStep={nextStep}
             contractType={contractType}
             savedState={savedState}

@@ -23,27 +23,32 @@ function UserProvider({ children }) {
     localStorage.setItem("user", JSON.stringify(userData));
   };
 
- // Update the logout function to be more thorough
-const logout = async () => {
-  try {
-    await logoutUser(); // Use the API logout function
-    setUser(null);
-    // Storage is already cleared by logoutUser()
-  } catch (error) {
-    console.error("Logout error:", error);
-    // Force cleanup anyway
-    setUser(null);
-    localStorage.removeItem("user");
-  }
-};
+  const logout = async () => {
+    try {
+      await logoutUser();
+      setUser(null);
+    } catch (error) {
+      console.error("Logout error:", error);
+      setUser(null);
+      localStorage.removeItem("user");
+    }
+  };
+
+  // Add country to the user object
+  const updateCountry = (country) => {
+    const updatedUser = { ...user, country };
+    setUser(updatedUser);
+    localStorage.setItem("user", JSON.stringify(updatedUser));
+  };
 
   // Use consistent naming (either username or userName)
   const username = user?.userName || '';
   const email = user?.email || '';
 
+  const country = user?.country || ''; // Retrieve the country
 
   return (
-    <UserContext.Provider value={{ user, username, email, login, logout }}>
+    <UserContext.Provider value={{ user, username, email, country, login, logout, updateCountry }}>
       {children}
     </UserContext.Provider>
   );

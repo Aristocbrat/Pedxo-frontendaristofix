@@ -7,9 +7,11 @@ import CompanyLogo5 from './assets/svg/CompanyLogo5.svg'
 import CompanyLogo6 from './assets/svg/CompanyLogo6.svg'
 import CompanyLogo7 from './assets/svg/CompanyLogo7.svg'
 import checked from './assets/svg/checked.svg'
-import { FaGithub, FaTwitter, FaYoutube } from 'react-icons/fa'
-import { SiGmail } from 'react-icons/si'
-import { RiInstagramFill } from 'react-icons/ri'
+import { FaGithub, FaYoutube , FaFacebookF, FaInstagram, FaLinkedinIn } from 'react-icons/fa'
+// import { SiGmail } from 'react-icons/si'
+// import { RiInstagramFill } from 'react-icons/ri'
+import { FaXTwitter } from "react-icons/fa6";
+
 
 export const templateBenefits = [
   { id: nanoid(), text: 'NDA', icon: checked },
@@ -52,35 +54,75 @@ export const companies = [
   { id: 7, logo: CompanyLogo7, alt: 'Company 7' },
 ]
 
+// export const socialLinks = [
+//   {
+//     icon: (
+//       <RiInstagramFill className='text-[#6969691F] h-12 w-12 object-contain transition-opacity hover:opacity-80 md:h-24 md:w-24 relative z-10' />
+//     ),
+//     url: 'https://www.instagram.com/usepedxo?igsh=MTBtdmoxaHVwZGU5ZQ==',
+//   },
+//   {
+//     icon: (
+//       <FaTwitter className='text-[#6969691F] h-12 w-12 object-contain transition-opacity hover:opacity-80 md:h-24 md:w-24 relative z-10' />
+//     ),
+//     url: 'https://x.com/getpedxo?s=09',
+//   },
+//   {
+//     icon: (
+//       <FaGithub className='text-[#6969691F] h-12 w-12 object-contain transition-opacity hover:opacity-80 md:h-24 md:w-24 relative z-10' />
+//     ),
+//     url: 'https://github.com/Pedxo',
+//   },
+//   {
+//     icon: (
+//       <SiGmail className='text-[#6969691F] h-12 w-12 object-contain transition-opacity hover:opacity-80 md:h-24 md:w-24 relative z-10' />
+//     ),
+//     url: 'mailto:support@pedxo.com',
+//   },
+//   {
+//     icon: (
+//       <FaYoutube className='text-[#6969691F] h-12 w-12 object-contain transition-opacity hover:opacity-80 md:h-24 md:w-24 relative z-10' />
+//     ),
+//     url: 'https://youtube.com/@pedxoinc?si=7tSMtH_Tu7OlzQBC',
+//   },
+// ]
+// import { FaTwitter, FaFacebookF, FaInstagram, FaLinkedinIn, FaYoutube, FaGithub } from 'react-icons/fa'
+
 export const socialLinks = [
   {
-    icon: (
-      <RiInstagramFill className='text-[#6969691F] h-12 w-12 object-contain transition-opacity hover:opacity-80 md:h-24 md:w-24 relative z-10' />
-    ),
-    url: 'https://www.instagram.com/usepedxo?igsh=MTBtdmoxaHVwZGU5ZQ==',
+    name: 'Twitter',
+    url: 'https://twitter.com/yourhandle',
+    icon: <FaXTwitter/>,
+    hoverColor: 'white',
   },
   {
-    icon: (
-      <FaTwitter className='text-[#6969691F] h-12 w-12 object-contain transition-opacity hover:opacity-80 md:h-24 md:w-24 relative z-10' />
-    ),
-    url: 'https://x.com/getpedxo?s=09',
+    name: 'Facebook',
+    url: 'https://facebook.com/yourpage',
+    icon: <FaFacebookF />,
+    hoverColor: '#1877F2',
   },
   {
-    icon: (
-      <FaGithub className='text-[#6969691F] h-12 w-12 object-contain transition-opacity hover:opacity-80 md:h-24 md:w-24 relative z-10' />
-    ),
-    url: 'https://github.com/Pedxo',
+    name: 'Instagram',
+    url: 'https://instagram.com/yourhandle',
+    icon: <FaInstagram />,
+    hoverColor: '#E1306C',
+  },
+  // {
+  //   name: 'LinkedIn',
+  //   url: 'https://linkedin.com/in/yourprofile',
+  //   icon: <FaLinkedinIn />,
+  //   hoverColor: '#0077B5',
+  // },
+  {
+    name: 'YouTube',
+    url: 'https://youtube.com/yourchannel',
+    icon: <FaYoutube />,
+    hoverColor: '#FF0000',
   },
   {
-    icon: (
-      <SiGmail className='text-[#6969691F] h-12 w-12 object-contain transition-opacity hover:opacity-80 md:h-24 md:w-24 relative z-10' />
-    ),
-    url: 'mailto:support@pedxo.com',
-  },
-  {
-    icon: (
-      <FaYoutube className='text-[#6969691F] h-12 w-12 object-contain transition-opacity hover:opacity-80 md:h-24 md:w-24 relative z-10' />
-    ),
-    url: 'https://youtube.com/@pedxoinc?si=7tSMtH_Tu7OlzQBC',
+    name: 'GitHub',
+    url: 'https://github.com/yourusername',
+    icon: <FaGithub />,
+    hoverColor: 'white', // GitHub's brand color
   },
 ]

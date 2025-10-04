@@ -10,7 +10,7 @@ import { useUser } from "../context/UserContext";
 import { formatCurrency } from "../utlity/helper";
 
 const Overview = () => {
-  const { username } = useUser();
+  const { username , country } = useUser();
   const [onboardingCount, setOnboardingCount] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -73,7 +73,7 @@ const Overview = () => {
                 <div className="flex items-center gap-4">
                   <img src={moneybag} alt="" />
                   <span className="text-2xl font-semibold leading-normal xl:text-[40px] overview-text">
-                    {formatCurrency(0)}
+                    {formatCurrency(0, country)}
                   </span>
                 </div>
               </div>

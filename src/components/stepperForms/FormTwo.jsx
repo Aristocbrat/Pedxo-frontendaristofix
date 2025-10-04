@@ -9,26 +9,14 @@ import Button from '../Button'
 import useJobDetailsForm from '../../features/contracts/useJobDetailsForm'
 import { useSearchParams } from 'react-router-dom'
 import { formatISO } from 'date-fns'
-
-const FormTwo = ({ nextStep, savedState }) => {
+const FormTwo = ({ formProps, nextStep, savedState }) => {
   const [searchParams] = useSearchParams()
   const contractType = searchParams.get('contractType') || null
   const { updateForm, sendingForm } = useJobDetailsForm()
   const today = new Date().toISOString().split('T')[0]
-  const [showSwitch, setShowSwitch] = useState(
-    Boolean(savedState.endDate) || false
-  )
+  const [showSwitch, setShowSwitch] = useState(Boolean(savedState.endDate) || false)
   const [settingTemplate, setSettingTemplate] = useState(false)
   const [hasChanges, setHasChanges] = useState(false)
-
-  const validationSchema = Yup.object({
-    roleTitle: Yup.string().notRequired(''),
-    seniorityLevel: Yup.string().notRequired(''),
-    scopeOfWork: Yup.string().notRequired(''),
-    startDate: Yup.string().required('Start Date is required'),
-    endDate: Yup.string().notRequired(''),
-    explanationOfScopeOfWork: Yup.string().notRequired(''),
-  })
 
   const initialValues = {
     roleTitle: savedState.roleTitle || '',
@@ -43,52 +31,25 @@ const FormTwo = ({ nextStep, savedState }) => {
     explanationOfScopeOfWork: savedState.explanationOfScopeOfWork || '',
   }
 
-  const formik = useFormik({
-    validationSchema,
-    initialValues,
-    enableReinitialize: true,
-    onSubmit: (values, { setSubmitting }) => {
-      if (!hasChanges) {
-        nextStep()
-        setSubmitting(false)
-        return
-      }
-
-      updateForm(values, {
-        onSuccess: () => {
-          nextStep()
-        },
-        onSettled: () => {
-          setSubmitting(false)
-        },
-      })
-    },
-  })
-
-  // Check for changes between current values and initial values
   useEffect(() => {
     const changesDetected = Object.keys(initialValues).some(
-      (key) => formik.values[key] !== initialValues[key]
+      (key) => formProps.values[key] !== initialValues[key]
     )
     setHasChanges(changesDetected)
-  }, [formik.values, initialValues])
+  }, [formProps.values, initialValues])
 
   const handleSow = (e) => {
-    formik.setFieldValue('scopeOfWork', e.target.value)
+    formProps.setFieldValue('scopeOfWork', e.target.value)
     handleSetTemplate(e.target.value)
   }
 
   const handleSetTemplate = (name) => {
     if (!name) return
     setSettingTemplate(true)
-    const selected = Dropdown.scopeOfWork.explanation.find(
-      (el) => el.title === name
-    )
+    const selected = Dropdown.scopeOfWork.explanation.find((el) => el.title === name)
     if (selected) {
-      const responsibilitiesText = selected.responsibilities
-        .map((item) => `- ${item}`)
-        .join('\n')
-      formik.setFieldValue('explanationOfScopeOfWork', responsibilitiesText)
+      const responsibilitiesText = selected.responsibilities.map((item) => `- ${item}`).join('\n')
+      formProps.setFieldValue('explanationOfScopeOfWork', responsibilitiesText)
     }
     setSettingTemplate(false)
   }
@@ -97,30 +58,28 @@ const FormTwo = ({ nextStep, savedState }) => {
     <div className='flex flex-col gap-4'>
       <div className='space-y-1'>
         <h1 className='text-lg font-semibold leading-normal'>Role Details</h1>
-        <div
-          className='text-sm font-medium leading-normal'
-          style={{ color: 'rgba(0, 0, 0, 0.50)' }}
-        >
+        <div className='text-sm font-medium leading-normal' style={{ color: 'rgba(0, 0, 0, 0.50)' }}>
           {contractType === 'full-time' ? 'Full Time Role' : 'Gig Based Role'}
         </div>
       </div>
-      <CustomForm onSubmit={formik.handleSubmit}>
+
+      <CustomForm onSubmit={formProps.handleSubmit}>
         <CustomSelect
           label='Role Title'
           name='roleTitle'
-          onBlur={formik.handleBlur}
-          value={formik.values.roleTitle}
+          onBlur={formProps.handleBlur}
+          value={formProps.values.roleTitle}
           placeholder='Select Role Title...'
-          onChange={formik.handleChange}
+          onChange={formProps.handleChange}
           options={Dropdown.roleTitle}
         />
 
         <CustomSelect
           label='Seniority Level'
           name='seniorityLevel'
-          onBlur={formik.handleBlur}
-          value={formik.values.seniorityLevel}
-          onChange={formik.handleChange}
+          onBlur={formProps.handleBlur}
+          value={formProps.values.seniorityLevel}
+          onChange={formProps.handleChange}
           placeholder='Select seniority level..'
           options={Dropdown.seniorityLevels}
         />
@@ -128,24 +87,17 @@ const FormTwo = ({ nextStep, savedState }) => {
         <CustomSelect
           label='Scope of work template'
           name='scopeOfWork'
-          onBlur={formik.handleBlur}
+          onBlur={formProps.handleBlur}
           onChange={handleSow}
-          value={
-            settingTemplate ? 'Setting template...' : formik.values.scopeOfWork
-          }
-          placeholder={
-            settingTemplate ? 'Setting Template... ' : 'Choose template..'
-          }
+          value={settingTemplate ? 'Setting template...' : formProps.values.scopeOfWork}
+          placeholder={settingTemplate ? 'Setting Template... ' : 'Choose template..'}
           disabled={settingTemplate}
           options={Dropdown.scopeOfWork.options}
         />
 
         <div className='relative flex flex-col gap-1 w-full md:gap-3'>
           <div className='flex justify-between'>
-            <label
-              htmlFor='startDate'
-              className='text-sm font-semibold leading-normal'
-            >
+            <label htmlFor='startDate' className='text-sm font-semibold leading-normal'>
               Start Date <span className='text-red-500'>*</span>
             </label>
           </div>
@@ -154,14 +106,12 @@ const FormTwo = ({ nextStep, savedState }) => {
             name='startDate'
             id='startDate'
             onClick={(e) => e.target.showPicker()}
-            onBlur={formik.handleBlur}
-            value={formik.values.startDate}
-            onChange={formik.handleChange}
+            onBlur={formProps.handleBlur}
+            value={formProps.values.startDate}
+            onChange={formProps.handleChange}
             min={today}
-            className={`w-full bg-transparent border outline-gray-400 rounded-lg p-3 text-sm`}
-            style={{
-              borderColor: 'rgba(0, 0, 0, 0.20)',
-            }}
+            className='w-full bg-transparent border outline-gray-400 rounded-lg p-3 text-sm'
+            style={{ borderColor: 'rgba(0, 0, 0, 0.20)' }}
           />
         </div>
 
@@ -169,19 +119,13 @@ const FormTwo = ({ nextStep, savedState }) => {
           <div className='flex justify-between'>
             <label
               htmlFor='endDate'
-              className={`font-semibold leading-normal
-                ${!showSwitch && 'opacity-40'}
-              `}
+              className={`font-semibold leading-normal ${!showSwitch && 'opacity-40'}`}
             >
               End Date
             </label>
 
             {contractType === 'full-time' && (
-              <Switch
-                size='small'
-                checked={showSwitch}
-                onChange={() => setShowSwitch(!showSwitch)}
-              />
+              <Switch size='small' checked={showSwitch} onChange={() => setShowSwitch(!showSwitch)} />
             )}
           </div>
           <input
@@ -189,42 +133,37 @@ const FormTwo = ({ nextStep, savedState }) => {
             name='endDate'
             id='endDate'
             disabled={contractType === 'full-time' && !showSwitch}
-            value={formik.values.endDate}
-            onChange={formik.handleChange}
+            value={formProps.values.endDate}
+            onChange={formProps.handleChange}
             onClick={(e) => e.target.showPicker()}
-            min={formik.values.startDate}
-            className={`w-full disabled:opacity-50 bg-transparent border outline-gray-400 rounded-lg p-4
-            `}
-            style={{
-              borderColor: 'rgba(0, 0, 0, 0.20)',
-            }}
+            min={formProps.values.startDate}
+            className='w-full disabled:opacity-50 bg-transparent border outline-gray-400 rounded-lg p-4'
+            style={{ borderColor: 'rgba(0, 0, 0, 0.20)' }}
           />
         </div>
 
         <div className='flex flex-col gap-1 w-full md:gap-3 text-sm'>
-          <label
-            htmlFor='scope of work'
-            className='font-semibold leading-normal'
-          >
+          <label htmlFor='scope of work' className='font-semibold leading-normal'>
             Scope of explanation and tech stack requirements
           </label>
           <textarea
             name='explanationOfScopeOfWork'
-            onBlur={formik.handleBlur}
+            onBlur={formProps.handleBlur}
             id='scope of work'
             rows='7'
-            value={formik.values.explanationOfScopeOfWork}
-            onChange={formik.handleChange}
+            value={formProps.values.explanationOfScopeOfWork}
+            onChange={formProps.handleChange}
             className='bg-transparent border outline-gray-400 rounded-lg px-4 py-2'
             style={{ borderColor: 'rgba(0, 0, 0, 0.20)' }}
           ></textarea>
         </div>
+
         <div>
           <Button
-            isLoading={formik.isSubmitting || sendingForm}
+            isLoading={formProps.isSubmitting || sendingForm}
             type='primary'
             buttonType='submit'
-            disabled={!formik.isValid || formik.isSubmitting}
+            disabled={!formProps.isValid || formProps.isSubmitting}
             size='large'
           >
             {hasChanges ? 'Save and Continue' : 'Continue'}
@@ -234,5 +173,4 @@ const FormTwo = ({ nextStep, savedState }) => {
     </div>
   )
 }
-
 export default FormTwo

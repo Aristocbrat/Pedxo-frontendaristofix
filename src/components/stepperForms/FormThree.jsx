@@ -1,55 +1,25 @@
 import "../stepperForms/forms.css";
 import dropdownarrow from "../../assets/svg/dropdownarrow.svg";
-import * as Yup from "yup";
-import { useFormik } from "formik";
 import { useState, useEffect } from "react";
 import useCompensation from "../../features/contracts/useCompensation";
 import CustomForm from "../../ui/CustomForm";
 import Button from "../Button";
 
-const FormThree = ({ nextStep, savedState }) => {
+const FormThree = ({ formProps, nextStep, savedState }) => {
   const { updatePayment, isUpdating } = useCompensation();
   const [hasChanges, setHasChanges] = useState(false);
-
-  const validationSchema = Yup.object({
-    paymentRate: Yup.number().required("Amount is required"),
-    paymentFrequency: Yup.string().required("Payment frequency is required"),
-  });
 
   const initialValues = {
     paymentFrequency: savedState.paymentFrequency || "",
     paymentRate: savedState.paymentRate || "",
   };
 
-  const formik = useFormik({
-    validationSchema,
-    initialValues,
-    enableReinitialize: true,
-    onSubmit: (values, { setSubmitting }) => {
-      if (!hasChanges) {
-        nextStep();
-        setSubmitting(false);
-        return;
-      }
-
-      updatePayment(values, {
-        onSuccess: () => {
-          nextStep();
-        },
-        onSettled: () => {
-          setSubmitting(false);
-        },
-      });
-    },
-  });
-
-  // Check for changes between current values and initial values
   useEffect(() => {
     const changesDetected = Object.keys(initialValues).some(
-      (key) => formik.values[key] !== initialValues[key]
+      (key) => formProps.values[key] !== initialValues[key]
     );
     setHasChanges(changesDetected);
-  }, [formik.values, initialValues]);
+  }, [formProps.values, initialValues]);
 
   return (
     <div className="flex flex-col gap-[18px]">
@@ -57,7 +27,7 @@ const FormThree = ({ nextStep, savedState }) => {
         Compensation and Budget
       </div>
 
-      <CustomForm onSubmit={formik.handleSubmit}>
+      <CustomForm onSubmit={formProps.handleSubmit}>
         <div className="flex flex-col w-full gap-2 relative">
           <div className="flex items-center gap-3">
             <label
@@ -66,9 +36,9 @@ const FormThree = ({ nextStep, savedState }) => {
             >
               Payment Rate *
             </label>
-            {formik.errors.paymentRate && (
+            {formProps.errors.paymentRate && (
               <p className="text-sm text-red-500">
-                {formik.errors.paymentRate}
+                {formProps.errors.paymentRate}
               </p>
             )}
           </div>
@@ -79,10 +49,10 @@ const FormThree = ({ nextStep, savedState }) => {
             <input
               type="number"
               name="paymentRate"
-              onBlur={formik.handleBlur}
+              onBlur={formProps.handleBlur}
               id="paymentRate"
-              value={formik.values.paymentRate}
-              onChange={formik.handleChange}
+              value={formProps.values.paymentRate}
+              onChange={formProps.handleChange}
               className="w-full bg-transparent border ring-1 rounded-e-lg outline-none ring-gray-400 p-3 text-sm"
               style={{
                 borderColor: "rgba(0, 0, 0, 0.20)",
@@ -99,18 +69,18 @@ const FormThree = ({ nextStep, savedState }) => {
             >
               Payment Frequency *
             </label>
-            {formik.errors.paymentFrequency && (
+            {formProps.errors.paymentFrequency && (
               <p className="text-sm text-red-500">
-                {formik.errors.paymentFrequency}
+                {formProps.errors.paymentFrequency}
               </p>
             )}
           </div>
           <select
             name="paymentFrequency"
             id="paymentFrequency"
-            value={formik.values.paymentFrequency}
-            onBlur={formik.handleBlur}
-            onChange={formik.handleChange}
+            value={formProps.values.paymentFrequency}
+            onBlur={formProps.handleBlur}
+            onChange={formProps.handleChange}
             className="w-full bg-transparent border outline-gray-400 rounded-lg p-3 text-sm appearance-none"
             style={{
               borderColor: "rgba(0, 0, 0, 0.20)",
@@ -126,12 +96,13 @@ const FormThree = ({ nextStep, savedState }) => {
             <img src={dropdownarrow} alt="" />
           </div>
         </div>
+
         <div>
           <Button
-            isLoading={formik.isSubmitting || isUpdating}
+            isLoading={formProps.isSubmitting || isUpdating}
             type="primary"
             buttonType="submit"
-            disabled={!formik.isValid || formik.isSubmitting}
+            disabled={!formProps.isValid || formProps.isSubmitting}
             size="large"
           >
             {hasChanges ? "Save and Continue" : "Continue"}

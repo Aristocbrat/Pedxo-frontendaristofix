@@ -4,9 +4,10 @@ import { useIsLoggedIn } from '../../../hooks/useIsLoggedIn'
 
 export const NavItems = () => (
   <>
+ 
     <Link
       to='/dashboard'
-      className='text-sm font-medium text-darkGrey hover:text-gradientPrimary transition-colors'
+      className='text-sm font-medium text-darkGrey hover:text-gradientPrimary transition-colors hover:font-extrabold duration-1000'
     >
       Try it now
     </Link>
@@ -18,11 +19,13 @@ export const NavItems = () => (
           element.scrollIntoView({ behavior: 'smooth' })
         }
       }}
-      className='text-sm font-medium text-darkGrey hover:text-gradientPrimary transition-colors'
+      className='text-sm font-medium text-darkGrey hover:text-gradientPrimary transition-colors hover:font-extrabold duration-1000'
     >
       Use Cases
     </Link>
+   
   </>
+  
 )
 
 export const AuthButtons = () => {
@@ -69,10 +72,14 @@ const primaryButton = `
   text-white
   bg-gradient-to-r from-gradientPrimary via-violet to-gradientPrimary
   hover:opacity-90
+  transform hover:translate-x-[-1px]
+  duration-200
 `
 
 const secondaryButton = `
   ${baseButton}
   text-darkGrey
   hover:bg-gray-50
+  transform hover:translate-x-[-1px]
+  duration-200
 `

@@ -8,7 +8,7 @@ import Button from "../Button";
 import { useState, useEffect } from "react";
 
 const FormFour = ({
-  savedState,
+  formProps,
   heading,
   nextStep,
   setCurrentStep,
@@ -19,13 +19,14 @@ const FormFour = ({
   const navigate = useNavigate();
   const contractType = searchParams.get("contractType") ?? "";
   const { finalize, sendingForm } = useFinalizeContract();
-  const [hasChanges, setHasChanges] = useState(false);
+
   const getCompletionCount = () => {
     const count = sessionStorage.getItem("contractCompletionCount");
     return count ? parseInt(count) : 0;
   };
 
   const [completionCount, setCompletionCount] = useState(getCompletionCount());
+
   const userInfo = [
     {
       title: "Contract Type",
@@ -33,48 +34,43 @@ const FormFour = ({
     },
     {
       title: "Start Date",
-      data: savedState.startDate ? formatDate(savedState.startDate) : "-",
+      data: formProps.values.startDate ? formatDate(formProps.values.startDate) : "-",
     },
     {
       title: "End Date",
-      data: savedState.endDate ? formatDate(savedState.endDate) : "-",
+      data: formProps.values.endDate ? formatDate(formProps.values.endDate) : "-",
     },
     {
       title: "Job Title",
-      data: savedState.roleTitle ?? "-",
+      data: formProps.values.roleTitle ?? "-",
     },
     {
       title: "Seniority Level",
-      data: savedState.seniorityLevel ?? "-",
+      data: formProps.values.seniorityLevel ?? "-",
     },
     {
       title: "Scope of Work",
-      data: savedState.scopeOfWork ?? "-",
+      data: formProps.values.scopeOfWork ?? "-",
     },
     {
       title: "Payment Rate",
-      data:
-        formatCurrency(
-          savedState.paymentRate,
-          savedState.country === "Nigeria" ? "NGN" : "USD",
-          savedState.country === "Nigeria" ? "en-NG" : "en-US"
-        ) ?? null,
+      data: formatCurrency(formProps.values.paymentRate, formProps.values.country) ?? null,
     },
     {
       title: "Payment Frequency",
-      data: savedState.paymentFrequency ?? null,
+      data: formProps.values.paymentFrequency ?? null,
     },
   ];
 
   const sendFinalForm = () => {
-    // For the final form, we typically want to always submit when sending
-    finalize(savedState, {
+    finalize(formProps.values, {
       onSuccess: () => {
-        // nextStep();
+        // nextStep(); // Optional: trigger next step after submission
       },
     });
+
     sessionStorage.removeItem("currentStep");
-    // Increment the completion count
+
     const newCount = completionCount + 1;
     setCompletionCount(newCount);
     sessionStorage.setItem("contractCompletionCount", newCount.toString());
@@ -94,12 +90,14 @@ const FormFour = ({
           </div>
         ))}
 
-        <div className={`mb-[39px] ${signature ? "block" : "hidden"} `}>
-          <div className="w-full h-[0.5px] bg-[#0000004d]"></div>
-          <div className="mt-[39px] max-w-[100px] mx-auto">
-            {signature && <img src={signature} alt="user signature" />}
+        {signature && (
+          <div className="mb-[39px]">
+            <div className="w-full h-[0.5px] bg-[#0000004d]"></div>
+            <div className="mt-[39px] max-w-[100px] mx-auto">
+              <img src={signature} alt="user signature" />
+            </div>
           </div>
-        </div>
+        )}
       </div>
 
       <button
@@ -116,7 +114,6 @@ const FormFour = ({
         <div className="font-medium text-[0.6875rem] text-[#00000099] xl:text-[1.125rem]">
           {hasSignature ? "Re-Sign Contract" : "Sign Contract"}
         </div>
-
         <div>
           <img src={sign} alt="sign icon" />
         </div>

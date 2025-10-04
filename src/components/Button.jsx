@@ -26,7 +26,7 @@ function Button({
 
   const base =
     sizes[size] +
-    "  flex items-center disabled:opacity-50  diabled:cursor-not-allowed focus:outline-none  justify-center gap-3 transition-colors ease-in duration-150 shadow-md ";
+    "  flex items-center disabled:opacity-50  disabled:cursor-not-allowed focus:outline-none  justify-center gap-3 transition-colors ease-in duration-150 shadow-md ";
 
   const styles = {
     primary:

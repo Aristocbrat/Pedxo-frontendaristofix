@@ -6,8 +6,8 @@ import { useState } from "react";
 import { useGlobalContext } from "../Context";
 import toast from "react-hot-toast";
 import authFetch from "../api";
-import Socials from "../components/Socials"
-import { countries } from "../data/countries"; // Import a list of countries
+import Socials from "../components/Socials";
+import { getCountries } from "../services/apiCountriesandStates"; // Import the getCountries function
 
 const SignUp = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
